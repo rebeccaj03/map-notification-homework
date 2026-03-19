@@ -13,13 +13,14 @@ export default function RootLayout() {
         const eventData = response.notification.request.content.data;
 
         // 2. Route the user to the map and pass the coordinates as URL parameters
-        // Make sure your map screen can read these parameters and use them to center the map
         if (eventData && eventData.latitude && eventData.longitude) {
           router.push({
-            pathname: "/map",
+            pathname: "/(tabs)/map",
             params: {
-              lat: eventData.latitude,
-              lng: eventData.longitude,
+              eventId: String(eventData.eventId),
+              lat: String(eventData.latitude),
+              lng: String(eventData.longitude),
+              title: String(eventData.eventTitle),
             },
           });
         }
@@ -30,7 +31,8 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <Stack/>
-  )
-  // ... rest of your layout code
+    <Stack>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    </Stack>
+  );
 }
